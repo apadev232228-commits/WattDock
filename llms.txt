@@ -1,0 +1,26 @@
+# WattDock: StandBy Charging Screensaver & Live Battery Wattage Monitor
+
+> WattDock transforms Android phones into an AMOLED-safe StandBy charging screensaver and bedside desk clock with real-time charging wattage (W, mA, mV, °C), charger speed comparison, and 30 interactive kinetic companions.
+
+## Compatible Devices & Charging Standards
+- **Phones**: Google Pixel (Pixel 10, Pixel 9, Pixel 8, Pixel Fold), Samsung Galaxy, OnePlus, Nothing Phone, Xiaomi, OPPO, Realme, Motorola, Sony Xperia.
+- **Chargers & Protocols**: USB-C Power Delivery (PD), PPS, Qi, Qi2 / MagSafe-style magnetic wireless pads, Pixel Stand, SuperVOOC, HyperCharge, TurboPower, GaN chargers (Anker, Belkin, Ugreen, Spigen).
+
+## 30 Kinetic Companions
+- **20 Free**: Kinetic Bot, Kinetic Cat, Pixel Penguin, Pulse Dial, Harmonic Orb, Cyber HUD, Aurora Flux, Matcha Frog, Byte Panda, Drift Otter, Seoul Magpie, Lucky Neko, Island Macaque, Batik Tiger, Chai Elephant, Oasis Camel, Alpine Rescue, Nordic Puffin, Maple Moose, Andes Llama.
+- **10 Pro**: Cyber Shiba, Lunar Bunny, Zen Capybara, Haetae Guardian, Kitsune Spirit, Celestial Loong, Merlion Cub, Royal Peacock, Carpet Fennec, Calavera Cat.
+
+## Key Capabilities
+- Native Android DreamService Charging Screensaver + 1-tap full-screen landscape StandBy Dock mode
+- Real-time charging wattage, current (mA), voltage (mV), temperature (°C), and dual-cell 2x support
+- Smart Charger Profiler: auto-tags wired bricks & wireless pads to compare Peak Watts, Average Watts & Temperature
+- OLED burn-in protection: pixel-shift drift, ambient lux auto-dimming, Eco Mode, and Red-Shift Night Mode
+- 25-minute Pomodoro Study Focus Dock + tap-to-pet + sound/music-reactive dancing
+- 100% local-first privacy, zero background wake locks, and on-device charging history
+
+## Pages
+- Home: https://apadev232228-commits.github.io/WattDock/
+- StandBy Mode for Android: https://apadev232228-commits.github.io/WattDock/standby-mode-android.html
+- Pixel & Android Charging Screensaver: https://apadev232228-commits.github.io/WattDock/pixel-charging-screensaver.html
+- Live Charging Wattage Monitor: https://apadev232228-commits.github.io/WattDock/live-charging-wattage-monitor.html
+- Privacy Policy: https://apadev232228-commits.github.io/WattDock/privacy.html

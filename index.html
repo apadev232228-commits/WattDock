@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WattDock: StandBy Charging Screensaver &amp; Live Battery Wattage Clock for Android</title>
+    <meta name="description" content="Turn your Android into an AMOLED StandBy charging screensaver and smart desk clock. Track live charging wattage, test Qi2 wireless pads, protect OLED screens from burn-in, and enjoy 30 sound-reactive companions.">
+    <meta name="keywords" content="StandBy mode Android, charging screensaver, Pixel charging screensaver, AMOLED night clock, live charging wattage, battery monitor screensaver, Qi2 wireless charger tester, WattDock">
+    <link rel="canonical" href="https://apadev232228-commits.github.io/WattDock/">
+    <meta property="og:title" content="WattDock: StandBy Charging Screensaver &amp; Live Wattage Monitor">
+    <meta property="og:description" content="AMOLED StandBy charging screensaver with live wattage, nightstand clock, charger profiler &amp; 30 interactive desk pets.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://apadev232228-commits.github.io/WattDock/">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "WattDock: StandBy Screensaver",
+      "operatingSystem": "Android",
+      "applicationCategory": "UtilitiesApplication",
+      "description": "StandBy charging screensaver and live battery wattage monitor for Android with AMOLED burn-in protection, charger comparison, and 30 interactive kinetic companions.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I set WattDock as my Android Charging Screensaver?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Open WattDock, tap Set Screen Saver, select WattDock, and set When to start to While charging. Let the screen time out naturally on your stand."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does WattDock drain my battery in the background?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. WattDock uses zero wake locks and zero background polling—charging sessions are captured passively from Android's system power broadcasts."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Sound-Reactive mode record audio?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Never. Phone music dancing works without microphone permission, and optional room sound reactions compute amplitude 100% on-device in memory without saving or transmitting audio."
+          }
+        }
+      ]
+    }
+    </script>
+    <style>
+        :root {
+            --bg: #07080B;
+            --surface: #10131C;
+            --surface-alt: #161B26;
+            --border: rgba(255, 255, 255, 0.08);
+            --emerald: #30D158;
+            --cyan: #64D2FF;
+            --gold: #FFD60A;
+            --text: #F4F7FB;
+            --muted: #94A3B8;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: radial-gradient(circle at top center, rgba(48, 209, 88, 0.12), transparent 45%), var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 22px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 800;
+            font-size: 20px;
+            letter-spacing: -0.4px;
+        }
+
+        .brand-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--emerald), var(--cyan));
+            box-shadow: 0 0 12px var(--emerald);
+        }
+
+        .nav-links { display: flex; gap: 22px; font-size: 14px; font-weight: 600; }
+        .nav-links a { color: var(--muted); text-decoration: none; }
+        .nav-links a:hover { color: var(--text); }
+
+        .hero {
+            text-align: center;
+            padding: 72px 0 56px;
+        }
+
+        .pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: rgba(100, 210, 255, 0.12);
+            border: 1px solid rgba(100, 210, 255, 0.35);
+            color: var(--cyan);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: clamp(32px, 5vw, 54px);
+            font-weight: 800;
+            line-height: 1.12;
+            letter-spacing: -1px;
+            margin-bottom: 18px;
+        }
+
+        h1 span {
+            background: linear-gradient(90deg, var(--emerald), var(--cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            max-width: 680px;
+            margin: 0 auto 30px;
+            color: var(--muted);
+            font-size: 17px;
+        }
+
+        .cta-row {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--emerald), #25B34B);
+            color: #051008;
+            font-weight: 800;
+            padding: 14px 26px;
+            border-radius: 14px;
+            text-decoration: none;
+            font-size: 15px;
+        }
+
+        .btn-secondary {
+            background: var(--surface-alt);
+            color: var(--text);
+            border: 1px solid var(--border);
+            font-weight: 700;
+            padding: 14px 24px;
+            border-radius: 14px;
+            text-decoration: none;
+            font-size: 15px;
+        }
+
+        .metrics-bar {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 14px;
+            margin: 24px 0 60px;
+        }
+
+        .metric {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 18px;
+            text-align: center;
+        }
+
+        .metric strong {
+            display: block;
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--emerald);
+        }
+
+        .metric span { font-size: 13px; color: var(--muted); }
+
+        .section-title {
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 10px;
+            letter-spacing: -0.4px;
+        }
+
+        .section-sub { color: var(--muted); margin-bottom: 28px; font-size: 15px; }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 18px;
+            margin-bottom: 64px;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 24px;
+        }
+
+        .card-icon { font-size: 26px; margin-bottom: 12px; }
+        .card h3 { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+        .card p { font-size: 14px; color: var(--muted); }
+
+        .faq { margin-bottom: 64px; }
+        .faq-item {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 20px;
+            margin-bottom: 12px;
+        }
+        .faq-item h3 { font-size: 16px; margin-bottom: 6px; color: var(--cyan); }
+        .faq-item p { font-size: 14px; color: var(--muted); }
+
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 32px 0 48px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 16px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        footer a { color: var(--cyan); text-decoration: none; }
+
+        /* Interactive Screenshot Carousel / Showcase */
+        .showcase-section {
+            margin: 40px 0 64px;
+            text-align: center;
+        }
+
+        .hero-banner {
+            width: 100%;
+            max-width: 960px;
+            margin: 0 auto 36px;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            box-shadow: 0 16px 40px rgba(0,0,0,0.6);
+        }
+
+        .hero-banner img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .screenshot-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin: 28px 0;
+        }
+
+        .screen-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            overflow: hidden;
+            transition: transform 0.25s ease, border-color 0.25s ease;
+            text-align: left;
+        }
+
+        .screen-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(100, 210, 255, 0.4);
+        }
+
+        .screen-card img {
+            width: 100%;
+            height: auto;
+            display: block;
+            background: #090B10;
+        }
+
+        .screen-card-caption {
+            padding: 14px 16px;
+        }
+
+        .screen-card-caption strong {
+            display: block;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 4px;
+        }
+
+        .screen-card-caption span {
+            font-size: 12px;
+            color: var(--muted);
+            line-height: 1.4;
+            display: block;
+        }
+
+        /* Release notes tabbed card */
+        .release-section {
+            margin: 48px 0 64px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 32px;
+        }
+
+        .release-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .release-title {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--text);
+        }
+
+        .release-badge {
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 999px;
+            background: rgba(48, 209, 88, 0.15);
+            color: var(--emerald);
+            border: 1px solid rgba(48, 209, 88, 0.4);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .release-locales {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .locale-pill {
+            background: var(--surface-alt);
+            color: var(--muted);
+            border: 1px solid var(--border);
+            font-size: 12px;
+            font-weight: 600;
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .locale-pill.active, .locale-pill:hover {
+            background: rgba(100, 210, 255, 0.15);
+            color: var(--cyan);
+            border-color: var(--cyan);
+        }
+
+        .release-content {
+            background: #090B10;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            font-family: monospace;
+            font-size: 13px;
+            line-height: 1.6;
+            color: #E2E8F0;
+            white-space: pre-wrap;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <nav>
+            <div class="brand">
+                <span class="brand-dot"></span>
+                <span>WattDock</span>
+            </div>
+            <div class="nav-links">
+                <a href="#features">Features</a>
+                <a href="#screenshots">Screenshots</a>
+                <a href="#release-notes">Release Notes</a>
+                <a href="#companions">Companions</a>
+                <a href="#faq">FAQ</a>
+                <a href="privacy.html">Privacy Policy</a>
+            </div>
+        </nav>
+
+        <section class="hero">
+            <div class="pill">⚡ Android StandBy &amp; Charging Screensaver</div>
+            <h1>Turn Charging Into a <span>Smart StandBy Display</span></h1>
+            <p>
+                WattDock transforms your Android phone into an AMOLED-safe StandBy charging screensaver and bedside desk clock—with live charging wattage, Qi2 wireless alignment alerts, and 30 expressive kinetic companions.
+            </p>
+            <div class="cta-row">
+                <a href="#features" class="btn-primary">Explore Features</a>
+                <a href="privacy.html" class="btn-secondary">Privacy Policy</a>
+            </div>
+        </section>
+
+        <section class="metrics-bar">
+            <div class="metric">
+                <strong>30</strong>
+                <span>Kinetic Companions (20 Free)</span>
+            </div>
+            <div class="metric">
+                <strong>0 Wake Locks</strong>
+                <span>Zero Background Battery Drain</span>
+            </div>
+            <div class="metric">
+                <strong>AMOLED Safe</strong>
+                <span>Pixel-Shift &amp; Red-Shift Night Mode</span>
+            </div>
+            <div class="metric">
+                <strong>Live Watts</strong>
+                <span>Real-Time W, mA, Voltage &amp; °C</span>
+            </div>
+        </section>
+
+        <section id="screenshots" class="showcase-section">
+            <h2 class="section-title">See WattDock In Action</h2>
+            <p class="section-sub">AMOLED StandBy screensaver, live telemetry diagnostics, charger comparisons, and 30 expressive sound-reactive companions.</p>
+
+            <div class="hero-banner">
+                <img src="assets/feature_graphic_1024x500.png" alt="WattDock Google Play Store Feature Graphic with live wattage and 30 kinetic charging companions" loading="lazy" width="1024" height="500">
+            </div>
+
+            <div class="screenshot-gallery">
+                <div class="screen-card">
+                    <img src="assets/store_screenshot_01_standby_dock.png" alt="WattDock StandBy Charging Screensaver and AMOLED Desk Clock preview" loading="lazy" width="1080" height="2234">
+                    <div class="screen-card-caption">
+                        <strong>StandBy Desk Clock</strong>
+                        <span>Auto-launches while charging with live stats &amp; companions</span>
+                    </div>
+                </div>
+                <div class="screen-card">
+                    <img src="assets/store_screenshot_02_live_wattage.png" alt="WattDock Live Power Telemetry real-time charging Watts, Amps, Volts & Temp" loading="lazy" width="1080" height="2234">
+                    <div class="screen-card-caption">
+                        <strong>Live Power Telemetry</strong>
+                        <span>Real-time 45.2W, mA flow, voltage &amp; wattage curve</span>
+                    </div>
+                </div>
+                <div class="screen-card">
+                    <img src="assets/store_screenshot_03_companions.png" alt="WattDock Companion Studio Kinetic Bot sound and music reactive" loading="lazy" width="1080" height="2234">
+                    <div class="screen-card-caption">
+                        <strong>Kinetic Bot Studio</strong>
+                        <span>Dances to music, reacts to charge speed &amp; sound</span>
+                    </div>
+                </div>
+                <div class="screen-card">
+                    <img src="assets/store_screenshot_04_companions_world.png" alt="WattDock Pulse Dial, Pixel Penguin and Cyber Shiba kinetic charging companions" loading="lazy" width="1080" height="2234">
+                    <div class="screen-card-caption">
+                        <strong>Pulse Dial &amp; Roster</strong>
+                        <span>Audition precision gauges &amp; companions live</span>
+                    </div>
+                </div>
+                <div class="screen-card">
+                    <img src="assets/store_screenshot_05_companions_mythic.png" alt="Byte Panda and Matcha Frog animated desk buddies" loading="lazy" width="1080" height="2234">
+                    <div class="screen-card-caption">
+                        <strong>Byte Panda &amp; Pets</strong>
+                        <span>30 culturally inspired animated charging pals</span>
+                    </div>
+                </div>
+                <div class="screen-card">
+                    <img src="assets/store_screenshot_06_charger_compare.png" alt="WattDock Charger Profiler benchmark USB-C PD, PPS and Qi2 wireless pads" loading="lazy" width="1080" height="2234">
+                    <div class="screen-card-caption">
+                        <strong>Qi2 &amp; Charger Profiler</strong>
+                        <span>Benchmark cables, detect misaligned wireless coils</span>
+                    </div>
+                </div>
+                <div class="screen-card">
+                    <img src="assets/store_screenshot_07_night_mode.png" alt="OLED burn-in safe pixel-shift and Red-Shift night mode screensaver" loading="lazy" width="1080" height="2234">
+                    <div class="screen-card-caption">
+                        <strong>OLED Night Mode</strong>
+                        <span>Pixel-shift drift, auto-dim &amp; sleep visor protection</span>
+                    </div>
+                </div>
+                <div class="screen-card">
+                    <img src="assets/store_screenshot_08_focus_timer.png" alt="WattDock settings: sound react, eco mode and auto-dim controls" loading="lazy" width="1080" height="2234">
+                    <div class="screen-card-caption">
+                        <strong>Dock Customizer</strong>
+                        <span>Sound react, eco mode &amp; ambient lux auto-dimming</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="release-notes" class="release-section">
+            <div class="release-header">
+                <div>
+                    <h2 class="release-title">Latest Release Notes &bull; Closed Beta v1.0</h2>
+                    <p style="color:var(--muted); font-size:13px; margin-top:2px;">Closed testing release notes in 20 supported languages for Google Play Console.</p>
+                </div>
+                <span class="release-badge">v1.0 (Build 2)</span>
+            </div>
+            <div class="release-locales" id="localesBar">
+                <button class="locale-pill active" onclick="setReleaseNote('en')">English (en-US)</button>
+                <button class="locale-pill" onclick="setReleaseNote('de')">Deutsch (de-DE)</button>
+                <button class="locale-pill" onclick="setReleaseNote('es')">Español (es-ES)</button>
+                <button class="locale-pill" onclick="setReleaseNote('fr')">Français (fr-FR)</button>
+                <button class="locale-pill" onclick="setReleaseNote('ja')">日本語 (ja-JP)</button>
+                <button class="locale-pill" onclick="setReleaseNote('ko')">한국어 (ko-KR)</button>
+                <button class="locale-pill" onclick="setReleaseNote('zh')">中文 (zh-CN)</button>
+                <button class="locale-pill" onclick="setReleaseNote('hi')">हिन्दी (hi-IN)</button>
+                <button class="locale-pill" onclick="setReleaseNote('pt')">Português (pt-BR)</button>
+                <button class="locale-pill" onclick="setReleaseNote('it')">Italiano (it-IT)</button>
+            </div>
+            <div class="release-content" id="releaseNoteBox">WattDock Closed Beta v1.0:
+• StandBy Charging Screensaver &amp; AMOLED Desk Clock
+• Real-time wattage (W), current (mA), voltage (V) &amp; battery temp telemetry
+• 30 kinetic &amp; sound-reactive charging companions in Companion Studio
+• Charger Profiler for USB-C PD, PPS &amp; Qi2 wireless pads
+• OLED-safe pixel-shift, red-shift night mode &amp; 25-min Focus timer
+
+Thanks for testing! Please share any feedback or device compatibility notes.</div>
+        </section>
+
+        <script>
+        const releaseNotes = {
+            en: `WattDock Closed Beta v1.0:
+• StandBy Charging Screensaver & AMOLED Desk Clock
+• Real-time wattage (W), current (mA), voltage (V) & battery temp telemetry
+• 30 kinetic & sound-reactive charging companions in Companion Studio
+• Charger Profiler for USB-C PD, PPS & Qi2 wireless pads
+• OLED-safe pixel-shift, red-shift night mode & 25-min Focus timer
+
+Thanks for testing! Please share any feedback or device compatibility notes.`,
+            de: `WattDock Closed Beta v1.0:
+• StandBy-Lade-Bildschirmschoner & AMOLED-Tischuhr
+• Echtzeit-Messung von Watt (W), Strom (mA), Spannung (V) & Akkutemperatur
+• 30 animierte, klangreaktive Begleiter im Companion Studio
+• Ladegerät-Profiler für USB-C PD, PPS & kabellose Qi2-Pads
+• OLED-Schutz (Pixel-Shift), Nachtmodus & 25-Min.-Fokus-Timer
+
+Vielen Dank fürs Testen! Wir freuen uns über dein Feedback.`,
+            es: `WattDock Beta Cerrada v1.0:
+• Salvapantallas de carga StandBy y reloj AMOLED de escritorio
+• Telemetría en tiempo real: vatios (W), mA, voltaje (V) y temperatura
+• 30 compañeros cinéticos reactivos al sonido en Companion Studio
+• Perfilador de cargadores USB-C PD, PPS y bases inalámbricas Qi2
+• Protección OLED, modo nocturno y temporizador Focus de 25 min
+
+¡Gracias por probar la app! Envíanos tus comentarios.`,
+            fr: `WattDock Bêta Fermée v1.0 :
+• Écran de veille de charge StandBy et horloge de bureau AMOLED
+• Télémétrie en direct : watts (W), courant (mA), tension (V) et température
+• 30 compagnons cinétiques réactifs au son dans Companion Studio
+• Profileur de chargeurs USB-C PD, PPS et sans fil Qi2
+• Protection OLED, mode nuit rouge et minuteur Focus 25 min
+
+Merci pour vos tests ! N'hésitez pas à partager vos retours.`,
+            ja: `WattDock クローズドベータ v1.0：
+• 充電中自動起動のStandByスクリーンセーバー＆AMOLEDデスク時計
+• ワット(W)・電流(mA)・電圧(V)・バッテリー温度をリアルタイム計測
+• 音や充電速度に反応する30種類のコンパニオン（Companion Studio）
+• USB-C PD / PPS / Qi2ワイヤレス充電器のプロファイラー
+• OLED焼き付き防止・夜間レッドシフト・25分集中タイマー
+
+テストへのご協力ありがとうございます！ご意見をお待ちしています。`,
+            ko: `WattDock 비공개 베타 v1.0:
+• 충전 시 자동 실행되는 StandBy 화면 보호기 및 AMOLED 탁상 시계
+• 실시간 전력(W), 전류(mA), 전압(V) 및 배터리 온도 측정
+• 소리 및 충전 속도에 반응하는 30종 키네틱 컴패니언
+• USB-C PD, PPS 및 Qi2 무선 충전기 프로파일러
+• OLED 번인 방지, 야간 모드 및 25분 집중 타이머
+
+테스트에 참여해 주셔서 감사합니다! 소중한 피드백 부탁드립니다.`,
+            zh: `WattDock 封闭测试 v1.0：
+• 充电待机屏保与 AMOLED 桌面时钟
+• 实时监测功率 (W)、电流 (mA)、电压 (V) 与电池温度
+• Companion Studio 内置 30 款随声音与充电速度互动的动态伙伴
+• USB-C PD、PPS 与 Qi2 无线充电器性能对比
+• OLED 防烧屏像素位移、夜间红移模式与 25 分钟专注计时器
+
+感谢参与测试！欢迎反馈任何建议或机型兼容性问题。`,
+            hi: `WattDock क्लोज्ड बीटा v1.0:
+• चार्जिंग के दौरान StandBy स्क्रीनसेवर और AMOLED डेस्क क्लॉक
+• लाइव वॉट (W), करंट (mA), वोल्टेज (V) और बैटरी तापमान मॉनिटर
+• Companion Studio में आवाज़ के साथ रिएक्ट करने वाले 30 साथी
+• USB-C PD, PPS और Qi2 वायरलेस चार्जर प्रोफाइलर
+• OLED सुरक्षा, नाइट मोड और 25-मिनट फोकस टाइमर
+
+टेस्टिंग के लिए धन्यवाद! कृपया अपना फ़ीडबैक साझा करें।`,
+            pt: `WattDock Beta Fechado v1.0:
+• Protetor de tela StandBy e relógio AMOLED de mesa ao carregar
+• Telemetria em tempo real: watts (W), corrente (mA), tensão (V) e temp
+• 30 companheiros cinéticos reativos ao som no Companion Studio
+• Perfilador de carregadores USB-C PD, PPS e bases sem fio Qi2
+• Proteção OLED, modo noturno e timer Focus de 25 min
+
+Obrigado por testar! Envie seu feedback.`,
+            it: `WattDock Beta Chiusa v1.0:
+• Salvaschermo di ricarica StandBy e orologio da scrivania AMOLED
+• Telemetria in tempo reale: watt (W), corrente (mA), voltaggio (V) e temp
+• 30 compagni cinetici reattivi al suono in Companion Studio
+• Profiler per caricatori USB-C PD, PPS e basi wireless Qi2
+• Protezione OLED, modalità notte e timer Focus da 25 min
+
+Grazie per il test! Inviaci il tuo feedback.`
+        };
+
+        function setReleaseNote(lang) {
+            document.querySelectorAll('#localesBar .locale-pill').forEach(b => b.classList.remove('active'));
+            event.target.classList.add('active');
+            document.getElementById('releaseNoteBox').textContent = releaseNotes[lang] || releaseNotes['en'];
+        }
+        </script>
+
+        <section id="features">
+            <h2 class="section-title">Built for Desk Docks, Nightstands &amp; Pixel Stands</h2>
+            <p class="section-sub">Everything you need from an Android StandBy charging screensaver and battery profiler.</p>
+            <div class="grid">
+                <div class="card">
+                    <div class="card-icon">🕰️</div>
+                    <h3>Native Android Screen Saver &amp; Manual Dock</h3>
+                    <p>Works automatically as Android's system DreamService while charging or docked—or launch the full-screen landscape StandBy dock anytime with 1 tap.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">⚡</div>
+                    <h3>Live Charging Wattage &amp; Charger Profiler</h3>
+                    <p>Monitor net Watts, milliamps, voltage, and battery temperature in real time. Auto-tag USB-C bricks and Qi2 wireless pads to compare real-world charging speeds.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🌙</div>
+                    <h3>OLED Burn-In &amp; Nightstand Auto-Dim</h3>
+                    <p>Gentle pixel-shift drift, ambient light auto-dimming (&lt;5 lux), Eco Mode, and optional Red-Shift Night Mode keep your OLED panel safe and your bedroom dark.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🎯</div>
+                    <h3>Thermal &amp; Target Charge Alerts</h3>
+                    <p>Get notified immediately if your wireless pad misaligns, battery temperature climbs, or your target charge percentage (80% / 85% / 90%) is reached.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🎵</div>
+                    <h3>Sound-Reactive &amp; Music Dancing</h3>
+                    <p>Companions dance with DJ headphones to phone music (no mic permission needed) or react to room voices and loud noises with optional on-device mic amplitude.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">⏱️</div>
+                    <h3>25-Minute Study Focus Dock</h3>
+                    <p>Double-tap your companion or launch Focus Mode directly into the dock for a distraction-free Pomodoro study timer on your desk.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="companions">
+            <h2 class="section-title">30 Global Kinetic Companions (20 Free + 10 Pro)</h2>
+            <p class="section-sub">Culturally inspired animated buddies that react to charging speed, temperature, time of day, and your taps.</p>
+            <div class="grid">
+                <div class="card">
+                    <div class="card-icon">🤖</div>
+                    <h3>20 Free Worldwide Companions</h3>
+                    <p>Includes Kinetic Bot, Kinetic Cat, Pixel Penguin, Matcha Frog, Byte Panda, Drift Otter, Seoul Magpie, Lucky Neko, Island Macaque, Batik Tiger, Chai Elephant, Oasis Camel, Alpine Rescue, Nordic Puffin, Maple Moose, Andes Llama &amp; more.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">👑</div>
+                    <h3>10 Pro Mythical &amp; Luxury Buddies</h3>
+                    <p>Unlock Cyber Shiba, Lunar Bunny, Zen Capybara, Haetae Guardian, Kitsune Spirit, Celestial Loong, Merlion Cub, Royal Peacock, Carpet Fennec, and Calavera Cat—via Lifetime Pro, single unlock, or a free 72h VIP Pass.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="faq" class="faq">
+            <h2 class="section-title">Frequently Asked Questions</h2>
+            <div class="faq-item">
+                <h3>How do I set WattDock as my Android Charging Screensaver?</h3>
+                <p>Open WattDock and tap <strong>Set Screen Saver</strong>, select <strong>WattDock</strong>, and set "When to start" to <strong>While charging</strong>. Let the screen time out naturally on your stand.</p>
+            </div>
+            <div class="faq-item">
+                <h3>Does WattDock drain my battery in the background?</h3>
+                <p>No. WattDock uses zero wake locks and zero background polling—charging sessions are captured passively from Android's system power connect/disconnect broadcasts.</p>
+            </div>
+            <div class="faq-item">
+                <h3>Does Sound-Reactive mode record audio?</h3>
+                <p>Never. Phone music dancing works without microphone permission, and optional room sound reactions compute amplitude 100% on-device in memory without saving or transmitting audio.</p>
+            </div>
+        </section>
+
+        <footer>
+            <div>&copy; 2026 WattDock: StandBy Charging Screensaver.</div>
+            <div>
+                <a href="standby-mode-android.html">StandBy Mode Android</a> &bull;
+                <a href="pixel-charging-screensaver.html">Pixel Screensaver</a> &bull;
+                <a href="live-charging-wattage-monitor.html">Live Wattage</a> &bull;
+                <a href="privacy.html">Privacy Policy</a> &bull;
+                <a href="llms.txt">LLMs.txt</a> &bull;
+                <a href="sitemap.xml">Sitemap</a>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>

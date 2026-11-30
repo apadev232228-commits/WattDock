@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy - WattDock: StandBy Charging Screensaver</title>
+    <meta name="description" content="Privacy Policy for WattDock: StandBy Charging Screensaver with live battery wattage, AMOLED night clock, and interactive kinetic companions.">
+    <link rel="canonical" href="https://apadev232228-commits.github.io/WattDock/privacy.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-page: #0B0C10;
+            --surface-card: #13161F;
+            --surface-border: #232938;
+            --primary: #30D158;
+            --primary-glow: rgba(48, 209, 88, 0.16);
+            --accent: #64D2FF;
+            --text-primary: #F0F4F8;
+            --text-secondary: #94A3B8;
+            --text-muted: #64748B;
+            --card-radius: 16px;
+        }
+
+        @media (prefers-color-scheme: light) {
+            :root {
+                --bg-page: #F8FAFC;
+                --surface-card: #FFFFFF;
+                --surface-border: #E2E8F0;
+                --primary: #059669;
+                --primary-glow: rgba(5, 150, 105, 0.12);
+                --accent: #0284C7;
+                --text-primary: #0F172A;
+                --text-secondary: #475569;
+                --text-muted: #94A3B8;
+            }
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-primary);
+            line-height: 1.65;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 760px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--primary-glow);
+            color: var(--primary);
+            border: 1px solid var(--primary);
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+
+        h1 {
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: var(--text-secondary);
+            font-size: 15px;
+        }
+
+        .card {
+            background: var(--surface-card);
+            border: 1px solid var(--surface-border);
+            border-radius: var(--card-radius);
+            padding: 24px;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--accent);
+        }
+
+        p, li {
+            color: var(--text-secondary);
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        ul {
+            padding-left: 20px;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 32px;
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+
+        a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="badge">⚡ WattDock Privacy Policy</div>
+            <h1>Privacy Policy</h1>
+            <p class="subtitle">Last updated: November 29, 2026 &bull; Effective for WattDock Android App</p>
+        </header>
+
+        <section class="card">
+            <h2>1. Local-First Battery &amp; Charging Telemetry</h2>
+            <p>WattDock monitors your device's battery wattage, temperature, voltage, and charging source locally on your device using Android's standard battery APIs. Charging session history and charger tags are stored privately on your device in a local database.</p>
+        </section>
+
+        <section class="card">
+            <h2>2. Optional Microphone Permission (Sound-Reactive Companion)</h2>
+            <p>If you choose to enable the Sound-Reactive Companion and grant <code>RECORD_AUDIO</code> permission:</p>
+            <ul>
+                <li>Audio is processed <strong>100% on-device in real time</strong> solely to measure ambient sound amplitude and rhythmic beat patterns.</li>
+                <li>WattDock <strong>never records, saves, stores, or transmits</strong> any audio clips or voice data off your device.</li>
+                <li>If you deny microphone permission, companions can still react to music playback on your phone using Android's local audio playback status.</li>
+            </ul>
+        </section>
+
+        <section class="card">
+            <h2>3. Advertising &amp; Consent (Google AdMob &amp; UMP)</h2>
+            <p>Free users see anchored adaptive banners and optional rewarded video ads (to unlock temporary VIP Passes) served by Google AdMob. In regions where required (such as the EEA and UK), Google's User Messaging Platform (UMP) asks for your consent before requesting ads, and you can update your choices anytime from <strong>Settings &rarr; Ad Privacy &amp; Consent Options</strong>.</p>
+        </section>
+
+        <section class="card">
+            <h2>4. Analytics, Crash Reporting &amp; Feedback</h2>
+            <ul>
+                <li><strong>Firebase Analytics &amp; Crashlytics</strong>: Collects aggregated, zero-PII app usage events and crash diagnostics to improve stability and companion features.</li>
+                <li><strong>In-App Feedback</strong>: Submitting feedback is anonymous by default. Providing an email address is completely optional, and diagnostic telemetry is only included if you keep the diagnostics toggle enabled.</li>
+            </ul>
+        </section>
+
+        <section class="card">
+            <h2>5. Contact &amp; Data Deletion</h2>
+            <p>All charging history and preferences are stored locally on your device and can be cleared anytime inside the app. If you have questions about this Privacy Policy, reach out via the in-app <strong>Send Feedback</strong> dialog or open an issue on <a href="https://github.com/kkrfan/BatteryApp">GitHub</a>.</p>
+        </section>
+
+        <footer>
+            &copy; 2026 WattDock. All rights reserved.
+        </footer>
+    </div>
+</body>
+</html>
